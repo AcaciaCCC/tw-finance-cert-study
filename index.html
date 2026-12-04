@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>證照題庫學習網頁</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#11161d);--paper:light-dark(#ffffff,#18202a);--ink:light-dark(#14213d,#e7edf5);--muted:light-dark(#5b6676,#9aa7b8);--line:light-dark(#dbe2ec,#2a3442);--accent:light-dark(#1A67F8,#7fb0ff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+header{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px}
+p.lead{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+a.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--accent)}
+.card b{display:block;font-size:18px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+.langbtn{margin-left:auto}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <div>
+      <h1>證照題庫學習網頁</h1>
+      <p class="lead" id="lead">三張台灣金融證照的官方題庫與考古題，整理成可以分類學習、作答、模擬測驗的網頁。作答紀錄只存在你的瀏覽器。</p>
+    </div>
+  </header>
+  <div class="cards">
+    <a class="card" href="finance-ethics/"><b>金融市場常識與職業道德</b><span id="c1">證基會 113 年版題庫 · 1,120 題</span></a>
+    <a class="card" href="risk-management/"><b>風險管理基本能力測驗</b><span id="c2">金研院官方考古題 · 10 屆 · 600 題</span></a>
+    <a class="card" href="sustainability/"><b>永續發展基礎能力測驗</b><span id="c3">金研院官方考古題 · 2 次 · 160 題</span></a>
+  </div>
+  <footer id="foot">題目著作權屬出題單位（證基會、台灣金融研訓院），本網站只收錄官方公開的檔案。</footer>
+</main>
+<script>
+{
+  const EN = {
+    '證照題庫學習網頁': 'Certification Study Pages',
+    lead: 'Official question banks and past papers for three Taiwanese finance certifications, turned into pages where you can study by topic, practise and take mock exams. Your progress stays in your browser.',
+    c1: 'SFI 2024 question bank · 1,120 questions', c2: 'Official TABF past papers · 10 rounds · 600 questions', c3: 'Official TABF past papers · 2 sittings · 160 questions',
+    foot: 'Question copyright belongs to the exam organisers (SFI and TABF). This site only includes files they have published.'
+  };
+  const ZH = {};
+  const KEY = 'cert-study-lang';
+  let lang; try { lang = localStorage.getItem(KEY); } catch (e) {}
+  if (lang !== 'en' && lang !== 'zh-Hant') lang = /^zh/i.test(navigator.language || '') ? 'zh-Hant' : 'en';
+  const nodes = { lead: '#lead', c1: '#c1', c2: '#c2', c3: '#c3', foot: '#foot' };
+  for (const [k, s] of Object.entries(nodes)) ZH[k] = document.querySelector(s).textContent;
+  const titles = [...document.querySelectorAll('h1, .card b')];
+  titles.forEach(t => { t.dataset.zh = t.textContent; });
+  const TT = { '金融市場常識與職業道德': 'Financial Market Knowledge & Professional Ethics', '風險管理基本能力測驗': 'Basic Risk Management Test', '永續發展基礎能力測驗': 'Basic Sustainability Test' };
+  const btn = document.createElement('button');
+  btn.className = 'langbtn'; btn.type = 'button';
+  btn.style.cssText = 'border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;cursor:pointer';
+  document.querySelector('header').appendChild(btn);
+  const apply = () => {
+    const en = lang === 'en';
+    for (const [k, s] of Object.entries(nodes)) document.querySelector(s).textContent = en ? EN[k] : ZH[k];
+    titles.forEach(t => { t.textContent = en ? (EN[t.dataset.zh] || TT[t.dataset.zh] || t.dataset.zh) : t.dataset.zh; });
+    document.title = en ? EN['證照題庫學習網頁'] : '證照題庫學習網頁';
+    document.documentElement.lang = lang;
+    btn.textContent = en ? '中文' : 'EN';
+  };
+  btn.onclick = () => { lang = lang === 'en' ? 'zh-Hant' : 'en'; try { localStorage.setItem(KEY, lang); } catch (e) {} apply(); };
+  apply();
+}
+</script>
+</body>
+</html>

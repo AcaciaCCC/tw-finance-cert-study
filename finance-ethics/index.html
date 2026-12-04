@@ -1,0 +1,536 @@
+<meta charset="utf-8">
+<title>金融常識道德題庫</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 左側分類索引＋右側學習區；選項畫成答案卡的劃記圈，答案用螢光筆標示 */
+:root{
+  --bg:#eef2f0; --paper:#fbfcfb; --ink:#15211d; --muted:#5d6b66; --line:#d3dcd8;
+  --accent:#0d6b58; --accent-soft:#d9ece6; --mark:#f4dc5a; --mark-ink:#3a3000;
+  --bad:#b4372f; --bad-soft:#f7e1de; --good:#1f7a43; --good-soft:#dcf0e2;
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --paper:#161e1b; --ink:#e3ebe7; --muted:#97a6a0; --line:#2b3733;
+  --accent:#5cc4a8; --accent-soft:#1c3a33; --mark:#8a7414; --mark-ink:#fff6c8;
+  --bad:#f08a80; --bad-soft:#3b1f1c; --good:#78d39a; --good-soft:#18351f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --paper:#161e1b; --ink:#e3ebe7; --muted:#97a6a0; --line:#2b3733;
+  --accent:#5cc4a8; --accent-soft:#1c3a33; --mark:#8a7414; --mark-ink:#fff6c8;
+  --bad:#f08a80; --bad-soft:#3b1f1c; --good:#78d39a; --good-soft:#18351f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,4vw,36px);margin:0;letter-spacing:.02em;text-wrap:balance}
+.meta{color:var(--muted);font-size:13px}
+.meta b{font-family:var(--f-mono);color:var(--ink);font-weight:500}
+nav.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.mode{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 14px;font-size:14px}
+.mode[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.search{margin-left:auto;flex:1 1 220px;max-width:320px}
+.search input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding-block:24px 80px}
+aside.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+.side h3{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:14px 0 6px;font-weight:700}
+.side a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--ink);padding:5px 10px;border-radius:6px;font-size:14px}
+.side a:hover{background:var(--accent-soft)}
+.side a[aria-current="true"]{background:var(--accent);color:var(--paper)}
+.side a span.c{font-family:var(--f-mono);font-size:12px;opacity:.75}
+.side-select{display:none;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);margin-top:14px}
+main{min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h2{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,3vw,30px);margin:2px 0 8px;text-wrap:balance}
+h4{font-size:16px;margin:0 0 4px}
+.lead{max-width:68ch;color:var(--muted);margin:0 0 18px}
+.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.subtabs button{border:0;background:none;padding:8px 14px;border-bottom:2px solid transparent;color:var(--muted)}
+.subtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.points{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.point{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.point p{margin:4px 0 10px}
+.point ul{margin:4px 0 10px;padding-left:1.2em}
+.refs{display:flex;flex-wrap:wrap;gap:4px}
+.ref{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:none;border-radius:4px;padding:0 6px;color:var(--accent)}
+.ref:hover{background:var(--accent-soft)}
+section.block{margin-top:30px}
+section.block>h3{font-family:var(--f-display);font-size:19px;margin:0 0 10px}
+.tablewrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--muted);letter-spacing:.08em;font-weight:700}
+td.v{font-family:var(--f-mono);font-weight:500;white-space:nowrap}
+.traps{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.traps li{background:var(--bad-soft);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.traps li::before{content:"易錯";font-size:11px;font-weight:700;color:var(--bad);letter-spacing:.1em}
+/* question cards */
+.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.qlist{display:grid;gap:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.q .qh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.qid{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.qcat{font-size:12px;color:var(--accent)}
+.qstem{margin:4px 0 10px;font-weight:500}
+.opts{display:grid;gap:4px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:0;background:none;text-align:left;padding:4px 6px;border-radius:6px;width:100%}
+.opt:hover{background:var(--accent-soft)}
+.bub{flex:none;width:26px;height:16px;margin-top:5px;border:1.5px solid var(--muted);border-radius:50%;font-family:var(--f-mono);font-size:10px;line-height:13px;text-align:center;color:var(--muted)}
+.opt.picked .bub{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.opt.ans{background:var(--mark);color:var(--mark-ink)}
+.opt.ans .bub{border-color:var(--mark-ink);color:var(--mark-ink)}
+.opt.ans.picked .bub{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad-soft)}
+.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.fix{font-size:12px;color:var(--bad);margin-top:6px}
+.reveal{border:1px solid var(--line);background:none;border-radius:6px;padding:2px 10px;font-size:13px;margin-left:auto}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:7px 16px;font-weight:700}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.pager{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+/* home */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:26px}
+.info div{background:var(--paper);padding:12px 14px}
+.info dt{font-size:12px;color:var(--muted)}
+.info dd{margin:0;font-family:var(--f-mono);font-size:20px;font-weight:500}
+.info dd small{font-family:var(--f-body);font-size:12px;color:var(--muted)}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:24px}
+.catcard{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.catcard:hover{border-color:var(--accent)}
+.catcard .n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.catcard .bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.catcard .bar i{display:block;height:100%;background:var(--accent)}
+/* quiz */
+.qzbar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;border-radius:10px 10px 0 0}
+.score{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.score .big{font-family:var(--f-mono);font-size:42px;line-height:1}
+.pass{color:var(--good);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.setup{display:grid;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-width:560px}
+.setup label{display:flex;gap:8px;align-items:center}
+.empty{color:var(--muted);padding:24px 0}
+.star{border:0;background:none;font-size:18px;line-height:1;color:var(--muted);padding:0 2px}
+.star.on{color:#d99a00}
+.point .ph,.kwi .ph{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.point.starred,.kwi.starred{border-color:#d99a00;box-shadow:inset 3px 0 0 #d99a00}
+.q.starred{box-shadow:inset 3px 0 0 #d99a00}
+.map.starred{border-color:#d99a00;box-shadow:inset 3px 0 0 #d99a00}
+.cmp.starred .tablewrap{border-color:#d99a00;box-shadow:inset 3px 0 0 #d99a00}
+.map .ph,.cmp .ph{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.traps li .star{margin-left:auto}
+.tag.seen-ok{background:var(--good-soft);color:var(--good)}
+.tag.seen-bad{background:var(--bad-soft);color:var(--bad)}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;letter-spacing:.04em}
+.tag.gone{background:var(--bad-soft);color:var(--bad)}
+.tag.k-added,.tag.k-replaced{background:var(--accent);color:var(--paper)}
+.tag.k-rewrite,.tag.k-edit,.tag.k-ans{background:var(--accent-soft);color:var(--accent)}
+.bars{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.barrow{display:grid;grid-template-columns:88px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.barrow .track{height:14px;background:var(--line);border-radius:3px;overflow:hidden;display:flex}
+.barrow .track i{display:block;height:100%}
+.barrow span:last-child{font-family:var(--f-mono);text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.c-same{background:var(--accent)}.c-edit{background:#6fb3a3}.c-rewrite{background:var(--mark)}.c-new{background:var(--bad)}
+.verdict{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:22px;max-width:76ch}
+.verdict p{margin:4px 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 12px;font-size:13px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* keywords */
+mark.kw{background:none;color:inherit;font-weight:700;border-bottom:2px solid var(--accent);padding:0 1px;cursor:help}
+.opt.ans mark.kw{border-bottom-color:var(--mark-ink)}
+.kwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:24px}
+.kwi{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:0}
+.kwi b{display:block;color:var(--accent)}
+.kwi span{font-size:13px;color:var(--muted)}
+.kwhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.kwhead h3{font-family:var(--f-display);font-size:19px;margin:0}
+.kwtoggle{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:1px 10px;font-size:13px}
+/* maps */
+.maps{display:grid;gap:22px}
+.map{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.map h4{font-family:var(--f-display);font-size:17px;margin:0 0 14px}
+.tree{display:flex;flex-direction:column;align-items:center}
+.tree .root{background:var(--ink);color:var(--paper);border-radius:8px;padding:6px 16px;font-weight:700;position:relative}
+.tree .root::after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:2px solid var(--line)}
+.tree .brs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;padding-top:14px;border-top:2px solid var(--line);width:100%}
+.tree .br{flex:1 1 150px;max-width:240px;border:1.5px solid var(--accent);border-radius:8px;overflow:hidden;position:relative;background:var(--paper)}
+.tree .br::before{content:"";position:absolute;left:50%;top:-16px;height:14px;border-left:2px solid var(--line)}
+.tree .br>div{background:var(--accent-soft);color:var(--accent);font-weight:700;padding:5px 10px;font-size:14px;text-align:center}
+.tree .br ul{margin:0;padding:8px 10px 8px 26px;font-size:13.5px}
+.tree .br .refs{padding:0 10px 8px}
+.flow{display:grid;gap:0;counter-reset:st;max-width:720px}
+.flow .st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;position:relative;padding-bottom:12px}
+.flow .st:not(:last-child)::before{content:"";position:absolute;left:13px;top:26px;bottom:0;border-left:2px solid var(--accent-soft)}
+.flow .st::after{counter-increment:st;content:counter(st);grid-column:1;grid-row:1;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--accent);color:var(--paper);font-family:var(--f-mono);font-size:13px}
+.flow .st>div{grid-column:2;grid-row:1;padding-top:2px}
+.flow .st b{display:inline;color:var(--ink);font-size:15px;margin-right:8px}
+.flow .st span{font-size:14px;color:var(--muted)}
+.cmp table td:first-child,.cmp table th:first-child{font-weight:700;background:var(--accent-soft);position:sticky;left:0}
+.cmp table th{background:var(--paper)}
+.cmp table{min-width:520px}
+.cmp h4{font-family:var(--f-display);font-size:17px;margin:0 0 10px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,15,13,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .q{max-width:640px;width:100%;max-height:85vh;overflow:auto}
+.modal .close{float:right;border:0;background:none;font-size:20px;line-height:1;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;padding-block:20px 40px;border-top:1px solid var(--line)}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+  aside.side{display:none}
+  .side-select{display:block}
+  .search{max-width:none;margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>金融市場常識與職業道德</h1>
+      <span class="meta">官方題庫 <b>113</b> 年版 · <b>1,120</b> 題 · 適用至 <b>115/12/31</b></span>
+    </div>
+    <nav class="modes" aria-label="功能">
+      <button class="mode" data-go="home">總覽</button>
+      <button class="mode" data-go="C1">分類學習</button>
+      <button class="mode" data-go="quiz">模擬測驗</button>
+      <button class="mode" data-go="terms">名詞索引</button>
+      <button class="mode" data-go="v116">116 年新題</button>
+      <button class="mode" data-go="stars">我的標記</button>
+      <button class="mode" data-go="wrong">錯題本</button>
+      <div class="search"><input id="q-search" type="search" placeholder="搜尋題目或選項，例如：融資融券" aria-label="搜尋題目"></div>
+    </nav>
+    <select id="cat-select" class="side-select" aria-label="選擇分類"></select>
+  </header>
+  <div class="layout">
+    <aside class="side" id="side" aria-label="分類"></aside>
+    <main id="main"><p class="empty">載入題庫中…</p></main>
+  </div>
+  <footer>題目與答案取自證基會公告之 113 年版題庫（金融市場常識 504 題、職業道德 616 題），已套用 113.9.23 題庫修正公告（道德第 279 題答案改為 4）。觀念整理依題庫答案歸納，實際規定以主管機關公告為準。練習紀錄只存在這台裝置的瀏覽器。</footer>
+</div>
+<div id="modal" class="modal" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let BANK,NOTES,CATS,V116,BYID={},BYCAT={};
+const st={showAns:false,sub:'notes',page:0,quiz:null};
+let KW={},KWRE={};
+function buildKW(){
+  for(const [cid,n] of Object.entries(NOTES)){
+    const list=(n.keywords||[]).filter(k=>k.term&&k.term.length>=2);
+    KW[cid]=list;
+    if(list.length){
+      const terms=[...new Set(list.map(k=>esc(k.term)))].sort((a,b)=>b.length-a.length);
+      KWRE[cid]=new RegExp(terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+    }
+  }
+}
+function hl(text,cid){
+  const s=esc(text);if(!st.kwOn||!KWRE[cid])return s;
+  const defs=Object.fromEntries(KW[cid].map(k=>[esc(k.term),k.def]));
+  return s.replace(KWRE[cid],m=>`<mark class="kw" title="${esc(defs[m]||'')}">${m}</mark>`);
+}
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let wrong=store.get('fm-wrong',{});      // id -> times wrong
+let done=store.get('fm-done',{});        // id -> 1 (answered correctly at least once)
+st.kwOn=store.get('fm-kw',true);
+let seen=store.get('fm-seen',{});        // id -> {k,ok} 最近一次作答
+let star=store.get('fm-star',{});        // key -> 1
+st.hideSeen=store.get('fm-hideseen',false);st.onlyStar=false;
+function starBtn(key){const on=!!star[key];return `<button class="star${on?' on':''}" data-star="${esc(key)}" aria-pressed="${on}" title="${on?'取消標記':'標記為要複習'}">${on?'★':'☆'}</button>`}
+function record(q,k){const ok=k===q.a;seen[q.id]={k,ok};store.set('fm-seen',seen);
+  if(ok){done[q.id]=1;store.set('fm-done',done)}else{wrong[q.id]=(wrong[q.id]||0)+1;store.set('fm-wrong',wrong)}}
+
+Promise.all([fetch('bank.json').then(r=>r.json()),fetch('notes.json').then(r=>r.json()).catch(()=>({}))]).then(([b,n])=>{
+  BANK=b.q;CATS=b.cats;NOTES=n;V116=b.v116||{q:[],summary:{}};V116.q.forEach(q=>{BYID[q.id]=q});
+  BANK.forEach(q=>{BYID[q.id]=q;(BYCAT[q.c]=BYCAT[q.c]||[]).push(q)});buildKW();
+  buildSide();route();
+}).catch(()=>{$('#main').innerHTML='<p class="empty">題庫檔案沒有載入成功，請重新整理頁面。</p>'});
+
+function catName(id){const c=CATS.find(c=>c.id===id);return c?c.name:id}
+function buildSide(){
+  let h='',o='<option value="home">總覽</option>';
+  for(const part of['常識','道德']){
+    h+=`<h3>${part==='常識'?'PART I 金融市場常識':'PART II 職業道德'}</h3>`;
+    o+=`<optgroup label="${part==='常識'?'金融市場常識':'職業道德'}">`;
+    CATS.filter(c=>c.part===part).forEach(c=>{
+      h+=`<a href="#${c.id}" data-cat="${c.id}"><span>${esc(c.name)}</span><span class="c">${c.count}</span></a>`;
+      o+=`<option value="${c.id}">${esc(c.name)}（${c.count}）</option>`;
+    });
+    o+='</optgroup>';
+  }
+  o+='<option value="quiz">模擬測驗</option><option value="terms">名詞索引</option><option value="v116">116 年新題</option><option value="stars">我的標記</option><option value="wrong">錯題本</option>';
+  $('#side').innerHTML=h;$('#cat-select').innerHTML=o;
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+  const r=e.target.closest('.ref');if(r){openRef(r.dataset.id);return}
+  const s=e.target.closest('[data-star]');if(s){const k=s.dataset.star;if(star[k])delete star[k];else star[k]=1;store.set('fm-star',star);
+    document.querySelectorAll('[data-star]').forEach(b=>{if(b.dataset.star!==k)return;const on=!!star[k];b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);b.title=on?'取消標記':'標記為要複習';const box=b.closest('.point,.kwi,.q,.map,.cmp');if(box)box.classList.toggle('starred',on)});return}
+});
+$('#cat-select').addEventListener('change',e=>{location.hash=e.target.value});
+window.addEventListener('hashchange',()=>{st.page=0;route()});
+let sTimer;$('#q-search').addEventListener('input',e=>{clearTimeout(sTimer);sTimer=setTimeout(()=>{if(e.target.value.trim())renderSearch(e.target.value.trim());else route()},200)});
+
+function route(){
+  if(!BANK)return;
+  const h=location.hash.slice(1)||'home';
+  document.querySelectorAll('.side a').forEach(a=>a.setAttribute('aria-current',a.dataset.cat===h));
+  document.querySelectorAll('.mode').forEach(m=>{const g=m.dataset.go;m.setAttribute('aria-current',g===h||(g==='C1'&&/^[CE]\d+$/.test(h)))});
+  $('#cat-select').value=h;
+  if(BYCAT[h])renderCat(h);else if(h==='quiz')renderQuiz();else if(h==='wrong')renderWrong();else if(h==='terms')renderTerms();else if(h==='v116')renderV116();else if(h==='stars')renderStars();else renderHome();
+  window.scrollTo(0,0);
+}
+
+function renderHome(){
+  const nW=Object.keys(wrong).length,nD=Object.keys(done).length;
+  let h=`<div class="eyebrow">考前總覽</div><h2>先看考試規則，再依分類念</h2>
+  <dl class="info">
+    <div><dt>題型</dt><dd>100 <small>題四選一</small></dd></div>
+    <div><dt>時間</dt><dd>60 <small>分鐘</small></dd></div>
+    <div><dt>及格</dt><dd>70 <small>分，不倒扣</small></dd></div>
+    <div><dt>常識／道德</dt><dd>504 / 616 <small>題</small></dd></div>
+    <div><dt>已作答</dt><dd>${Object.keys(seen).filter(i=>BYID[i]&&!BYID[i].kind).length} <small>/ 1,120</small></dd></div>
+    <div><dt>你答對過</dt><dd>${nD} <small>/ 1,120</small></dd></div>
+    <div><dt>我的標記</dt><dd>${Object.keys(star).length} <small>項</small></dd></div>
+    <div><dt>錯題本</dt><dd>${nW} <small>題</small></dd></div>
+  </dl>
+  ${overlapHtml()}
+  <p class="lead">考題全部出自這份公開題庫。建議順序：先讀每一類的「觀念整理」（底線字是關鍵字，滑鼠移上去會出現定義），再看「關聯圖與比較」把容易混淆的觀念對照清楚，接著到「題目」逐題作答確認，最後用模擬測驗（常識、道德各 50 題）檢查。答錯的題目會自動收進錯題本。</p>`;
+  for(const part of['常識','道德']){
+    h+=`<section class="block"><h3>${part==='常識'?'金融市場常識':'職業道德'}</h3><div class="catgrid">`;
+    CATS.filter(c=>c.part===part).forEach(c=>{
+      const qs=BYCAT[c.id],d=qs.filter(q=>seen[q.id]).length;
+      h+=`<a class="catcard" href="#${c.id}"><div class="n">${c.id} · 已作答 ${d} / ${c.count} 題</div><strong>${esc(c.name)}</strong><div class="bar"><i style="width:${Math.round(d/qs.length*100)}%"></i></div></a>`;
+    });
+    h+='</div></section>';
+  }
+  $('#main').innerHTML=h;
+}
+
+function refBtns(refs){return `<div class="refs">${(refs||[]).map(r=>BYID[r]?`<button class="ref" data-id="${r}">${r}</button>`:'').join('')}</div>`}
+function bodyHtml(t,cid){
+  const parts=String(t).split(/；/).map(s=>s.trim()).filter(Boolean);
+  return parts.length>2?`<ul>${parts.map(p=>`<li>${hl(p,cid)}</li>`).join('')}</ul>`:`<p>${hl(t,cid)}</p>`;
+}
+function kwToggle(){return `<button class="kwtoggle" id="kwt">${st.kwOn?'隱藏關鍵字標示':'顯示關鍵字標示'}</button>`}
+function bindKwToggle(re){const b=$('#kwt');if(b)b.onclick=()=>{st.kwOn=!st.kwOn;store.set('fm-kw',st.kwOn);re()}}
+function mapHtml(m,cid,lab){
+  const key='m:'+cid+':'+m.title,cls=`map${star[key]?' starred':''}`,head=`${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(m.title)}</h4>${starBtn(key)}</div>`;
+  if(m.type==='flow')return `<div class="${cls}">${head}<div class="flow">${(m.steps||[]).map(s=>`<div class="st"><div><b>${esc(s.label)}</b><span>${esc(s.desc||'')}</span></div></div>`).join('')}</div>${m.refs?`<div style="margin-top:10px">${refBtns(m.refs)}</div>`:''}</div>`;
+  return `<div class="${cls}">${head}<div class="tree"><div class="root">${esc(m.center||m.title)}</div><div class="brs">${(m.branches||[]).map(b=>`<div class="br"><div>${esc(b.label)}</div><ul>${(b.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${b.refs&&b.refs.length?refBtns(b.refs):''}</div>`).join('')}</div></div>${m.refs?`<div style="margin-top:10px">${refBtns(m.refs)}</div>`:''}</div>`;
+}
+function cmpHtml(t,cid,lab){
+  const key='c:'+cid+':'+t.title;
+  return `<div class="cmp${star[key]?' starred':''}">${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(t.title)}</h4>${starBtn(key)}</div><div class="tablewrap"><table><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.refs?`<div style="margin-top:8px">${refBtns(t.refs)}</div>`:''}</div>`;
+}
+function renderTerms(){
+  let h=`<div class="eyebrow">名詞索引</div><h2>各類關鍵字一覽</h2><p class="lead">把滑鼠移到內文的底線字上也能看到定義。可以用上方搜尋框找題目，或在下面篩選名詞。</p><div class="search" style="max-width:360px;margin:0 0 18px"><input id="tfilter" type="search" placeholder="篩選名詞或定義" aria-label="篩選名詞"></div><div id="tlist"></div>`;
+  $('#main').innerHTML=h;
+  const draw=f=>{let o='';CATS.forEach(c=>{const ks=(KW[c.id]||[]).filter(k=>!f||(k.term+k.def).includes(f));if(!ks.length)return;
+    o+=`<section class="block"><div class="kwhead"><h3><a href="#${c.id}" style="color:inherit">${esc(c.name)}</a></h3><span class="meta">${ks.length} 個</span></div><div class="kwgrid">${ks.map(k=>`<div class="kwi"><b>${esc(k.term)}</b><span>${esc(k.def)}</span>${refBtns(k.refs)}</div>`).join('')}</div></section>`});
+    $('#tlist').innerHTML=o||'<p class="empty">沒有符合的名詞。</p>'};
+  draw('');$('#tfilter').oninput=e=>draw(e.target.value.trim());
+}
+function renderCat(id){
+  const c=CATS.find(c=>c.id===id),n=NOTES[id],qs=BYCAT[id];
+  let h=`<div class="eyebrow">${c.part==='常識'?'PART I 金融市場常識':'PART II 職業道德'} · ${c.count} 題 · 已作答 ${qs.filter(q=>seen[q.id]).length} 題</div><h2>${esc(c.name)}</h2>`;
+  if(n&&n.summary)h+=`<p class="lead">${esc(n.summary)}</p>`;
+  h+=`<div class="subtabs" role="tablist"><button role="tab" aria-selected="${st.sub==='notes'}" data-sub="notes">觀念整理</button><button role="tab" aria-selected="${st.sub==='charts'}" data-sub="charts">關聯圖與比較</button><button role="tab" aria-selected="${st.sub==='qs'}" data-sub="qs">題目（${qs.length}）</button></div><div id="pane"></div>`;
+  $('#main').innerHTML=h;
+  $('#main').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.sub;st.page=0;renderCat(id)});
+  if(st.sub==='notes'){
+    if(!n){$('#pane').innerHTML='<p class="empty">這一類的觀念整理還沒完成，可以先看題目。</p>';return}
+    let p='';
+    if(KW[id]&&KW[id].length)p+=`<div class="kwhead"><h3>關鍵字</h3>${kwToggle()}</div><div class="kwgrid">${KW[id].map(k=>kwHtml(id,k)).join('')}</div><div class="kwhead"><h3>觀念整理</h3><span class="meta">按 ☆ 可以把要複習的重點收進「我的標記」</span></div>`;
+    p+=`<div class="points">${n.points.map(pt=>pointHtml(id,pt)).join('')}</div>`;
+    if(n.numbers&&n.numbers.length)p+=`<section class="block"><h3>要背的數字</h3><div class="tablewrap"><table><thead><tr><th></th><th>項目</th><th>數值</th><th>題號</th></tr></thead><tbody>${n.numbers.map(x=>`<tr><td>${starBtn('n:'+id+':'+x.k)}</td><td>${esc(x.k)}</td><td class="v">${esc(x.v)}</td><td>${refBtns(x.refs)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    if(n.traps&&n.traps.length)p+=`<section class="block"><h3>易錯點</h3><ul class="traps">${n.traps.map(t=>trapHtml(id,t)).join('')}</ul></section>`;
+    $('#pane').innerHTML=p;bindKwToggle(()=>renderCat(id));
+  }else if(st.sub==='charts'){
+    const ms=(n&&n.maps)||[],cs=(n&&n.compare)||[];
+    let p='';
+    if(ms.length)p+=`<section class="block" style="margin-top:0"><h3>關聯圖</h3><div class="maps">${ms.map(m=>mapHtml(m,id)).join('')}</div></section>`;
+    if(cs.length)p+=`<section class="block"><h3>比較表</h3><div class="maps">${cs.map(t=>cmpHtml(t,id)).join('')}</div></section>`;
+    $('#pane').innerHTML=p||'<p class="empty">這一類沒有關聯圖或比較表。</p>';
+  }else renderQList($('#pane'),qs,true);
+}
+
+function kwHtml(cid,k){const key='k:'+cid+':'+k.term;return `<div class="kwi${star[key]?' starred':''}"><div class="ph"><b>${esc(k.term)}</b>${starBtn(key)}</div><span>${esc(k.def)}</span></div>`}
+function pointHtml(cid,pt,lab){const key='p:'+cid+':'+pt.title;return `<div class="point${star[key]?' starred':''}">${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(pt.title)}</h4>${starBtn(key)}</div>${bodyHtml(pt.body,cid)}${refBtns(pt.refs)}</div>`}
+function trapHtml(cid,t){return `<li><span>${hl(t.text,cid)}</span>${refBtns(t.refs)}${starBtn('t:'+cid+':'+t.text.slice(0,40))}</li>`}
+const PER=30;
+function renderQList(el,allQs,practice){
+  const qs=allQs.filter(q=>(!st.hideSeen||!seen[q.id])&&(!st.onlyStar||star['q:'+q.id]));
+  const nSeen=allQs.filter(q=>seen[q.id]).length;
+  const pages=Math.ceil(qs.length/PER),pg=Math.min(st.page,pages-1),slice=qs.slice(pg*PER,pg*PER+PER);
+  el.innerHTML=`<div class="qtools"><label><input type="checkbox" id="showans" ${st.showAns?'checked':''}> 直接顯示答案</label><label><input type="checkbox" id="hideseen" ${st.hideSeen?'checked':''}> 隱藏已作答（${nSeen}）</label><label><input type="checkbox" id="onlystar" ${st.onlyStar?'checked':''}> 只看標記的題目</label>${kwToggle()}</div>${qs.length?'':`<p class="empty">${st.onlyStar?'這裡沒有標記的題目。':'這裡的題目都作答過了。取消「隱藏已作答」可以重看。'}</p>`}<div class="qlist">${slice.map(q=>seen[q.id]?qCard(q,{show:true,picked:seen[q.id].k}):qCard(q,{show:st.showAns})).join('')}</div>${pages>1?`<div class="pager">${Array.from({length:pages},(_,i)=>`<button class="btn ${i===pg?'':'ghost'}" data-pg="${i}">${i*PER+1}–${Math.min((i+1)*PER,qs.length)}</button>`).join('')}</div>`:''}`;
+  el.querySelector('#showans').onchange=e=>{st.showAns=e.target.checked;renderQList(el,allQs,practice)};
+  el.querySelector('#hideseen').onchange=e=>{st.hideSeen=e.target.checked;store.set('fm-hideseen',st.hideSeen);st.page=0;renderQList(el,allQs,practice)};
+  el.querySelector('#onlystar').onchange=e=>{st.onlyStar=e.target.checked;st.page=0;renderQList(el,allQs,practice)};
+  bindKwToggle(()=>renderQList(el,allQs,practice));
+  el.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{st.page=+b.dataset.pg;renderQList(el,allQs,practice);el.scrollIntoView()});
+  bindPractice(el);
+}
+function qCard(q,{show=false,picked=0,locked=false,quiz=false}={}){
+  const opts=q.o.map((o,i)=>{const k=i+1;let cls='opt';
+    if(picked===k)cls+=' picked';
+    if(show&&k===q.a)cls+=' ans';
+    if(show&&picked===k&&k!==q.a)cls+=' wrong';
+    return `<button class="${cls}" data-k="${k}" ${locked?'disabled':''}><span class="bub">${k}</span><span>${hl(o,q.c)}</span></button>`}).join('');
+  const sk='q:'+q.id,sv=seen[q.id];
+  return `<article class="q${!quiz&&star[sk]?' starred':''}" data-id="${q.id}"${quiz?' data-quiz="1"':''}><div class="qh">${quiz?'':starBtn(sk)}<span class="qid">${q.id}</span>${sv&&!quiz?`<span class="tag ${sv.ok?'seen-ok':'seen-bad'}">${sv.ok?'已作答・答對':'已作答・答錯'}</span>`:''}<span class="qcat">${esc(catName(q.c))}</span>${q.gone&&!quiz?'<span class="tag gone" title="116 年版題庫已刪除或改寫這一題">116 年版刪除</span>':''}${q.kind&&!quiz?`<span class="tag k-${q.kind}">${KIND[q.kind]}</span>${q.old?`<button class="ref" data-id="${q.old}">對照 113 年版 ${q.old}</button>`:''}`:''}${wrong[q.id]?`<span class="qid">錯 ${wrong[q.id]} 次</span>`:''}${!quiz&&!show?'<button class="reveal">看答案</button>':''}</div><div class="qstem">${hl(q.q,q.c)}</div><div class="opts">${opts}</div>${show&&q.fix?`<div class="fix">${esc(q.fix)}</div>`:''}</article>`;
+}
+function bindPractice(el){
+  el.querySelectorAll('.q:not([data-quiz])').forEach(card=>{
+    const q=BYID[card.dataset.id];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;
+      record(q,k);
+      card.outerHTML=qCard(q,{show:true,picked:k});
+      bindPractice(el);
+    });
+    const rv=card.querySelector('.reveal');if(rv)rv.onclick=()=>{card.outerHTML=qCard(q,{show:true});bindPractice(el)};
+  });
+}
+function openRef(id){
+  const q=BYID[id];if(!q)return;const m=$('#modal');
+  m.innerHTML=qCard(q,{show:true,locked:true}).replace('<div class="qh">','<button class="close" aria-label="關閉">×</button><div class="qh">');
+  m.hidden=false;const close=()=>{m.hidden=true;m.innerHTML=''};
+  m.querySelector('.close').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+  m.querySelector('.close').focus();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden){$('#modal').hidden=true}});
+
+const KIND={added:'116 新增',replaced:'同題號換新題',rewrite:'改寫',edit:'小幅修字',ans:'答案不同'};
+function overlapHtml(){
+  const s=V116.summary;if(!s.C)return'';
+  const row=(lab,x)=>{const t=x.total116,same=x.same,ed=(x.edit||0)+(x.ans||0),rw=x.rewrite||0,nw=(x.replaced||0)+(x.added||0);
+    const pc=v=>(v/t*100).toFixed(1);
+    return `<div class="barrow"><span>${lab}</span><div class="track" title="完全相同 ${same}、小幅修字 ${ed}、改寫 ${rw}、新題 ${nw}"><i class="c-same" style="width:${pc(same)}%"></i><i class="c-edit" style="width:${pc(ed)}%"></i><i class="c-rewrite" style="width:${pc(rw)}%"></i><i class="c-new" style="width:${pc(nw)}%"></i></div><span>${Math.round((same+ed)/t*100)}% 沿用</span></div>`};
+  const C=s.C,E=s.E,newC=(C.replaced||0)+(C.added||0),newE=(E.replaced||0)+(E.added||0);
+  return `<section class="block" style="margin-top:0"><h3>歷屆考題與題庫的重疊程度</h3>
+  <div class="verdict"><p><strong>沒有歷屆試題可比：</strong>這一科官方不公布每次考試的試卷，每次 100 題都直接從公開題庫抽出，所以今年的考題和 113 年版題庫是百分之百重疊。網路上標成「115 年」的試卷，其實是把題庫按順序切成每份 50 題，不是真正考過的試卷。</p>
+  <p><strong>兩版題庫的差異：</strong>116 年版（116/1/1 起適用）沿用 113 年版的程度如下。常識新增 ${newC} 題新題，道德只換了 ${newE} 題。如果考試延到明年，看完 113 年版之後，再讀「116 年新題」頁的 ${V116.q.length} 題就能補齊差異。</p></div>
+  <div class="bars">${row('金融市場常識',C)}${row('職業道德',E)}
+  <div class="legend"><span><i class="c-same"></i>完全相同</span><span><i class="c-edit"></i>小幅修字</span><span><i class="c-rewrite"></i>同一考點改寫</span><span><i class="c-new"></i>新題</span></div></div>
+  <p class="meta">116 年版常識 ${C.total116} 題（113 年版 ${C.total113} 題，刪除 ${C.removed} 題）；道德 ${E.total116} 題（刪除 ${E.removed} 題）。113 年版裡 116 年版刪掉的題目，在題目卡上標有「116 年版刪除」。</p></section>`;
+}
+function renderV116(){
+  const f=st.v116f||'all';
+  const qs=V116.q.filter(q=>f==='all'||(f==='C'||f==='E'?q.part===f:q.kind===f||(f==='new'&&(q.kind==='added'||q.kind==='replaced'))));
+  const btn=(k,l)=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`;
+  $('#main').innerHTML=`<div class="eyebrow">116 年版題庫 · ${V116.q.length} 題有變動</div><h2>116 年起新增與改寫的題目</h2><p class="lead">今年考試不會出這些題目，只有 116 年 1 月 1 日之後應考才需要。改寫和換題的題目可以按「對照 113 年版」看舊題。分類是依舊題或題目內容推定的。</p>
+  <div class="filters">${btn('all','全部')}${btn('C','常識')}${btn('E','道德')}${btn('new','新題')}${btn('rewrite','改寫')}${btn('edit','小幅修字')}</div><div id="pane"></div>`;
+  $('#main').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.v116f=b.dataset.f;st.page=0;renderV116()});
+  renderQList($('#pane'),qs.sort((a,b)=>a.part.localeCompare(b.part)||a.n-b.n),true);
+}
+function renderStars(){
+  const keys=Object.keys(star);
+  const pts=[],trs=[],kws=[],nums=[],mps=[],cps=[];
+  CATS.forEach(c=>{const n=NOTES[c.id];if(!n)return;
+    (n.points||[]).forEach(pt=>{if(star['p:'+c.id+':'+pt.title])pts.push(pointHtml(c.id,pt,c.name))});
+    (n.traps||[]).forEach(t=>{if(star['t:'+c.id+':'+t.text.slice(0,40)])trs.push(trapHtml(c.id,t))});
+    (n.maps||[]).forEach(m=>{if(star['m:'+c.id+':'+m.title])mps.push(mapHtml(m,c.id,c.name))});
+    (n.compare||[]).forEach(t=>{if(star['c:'+c.id+':'+t.title])cps.push(cmpHtml(t,c.id,c.name))});
+    (KW[c.id]||[]).forEach(k=>{if(star['k:'+c.id+':'+k.term])kws.push(kwHtml(c.id,k))});
+    (n.numbers||[]).forEach(x=>{if(star['n:'+c.id+':'+x.k])nums.push(`<tr><td>${starBtn('n:'+c.id+':'+x.k)}</td><td>${esc(x.k)}<div class="qcat">${esc(c.name)}</div></td><td class="v">${esc(x.v)}</td><td>${refBtns(x.refs)}</td></tr>`)});
+  });
+  const qs=keys.filter(k=>k.startsWith('q:')).map(k=>BYID[k.slice(2)]).filter(Boolean);
+  let h=`<div class="eyebrow">我的標記 · ${keys.length} 項</div><h2>要再複習的重點與題目</h2><p class="lead">在觀念整理、關鍵字、要背的數字、易錯點、關聯圖、比較表和題目旁按 ☆ 就會收進這裡；再按一次 ★ 取消。標記只存在這台裝置的瀏覽器。</p>`;
+  if(!keys.length){$('#main').innerHTML=h+'<p class="empty">還沒有標記。到任一分類的「觀念整理」或「題目」按 ☆ 開始標記。</p>';return}
+  if(pts.length)h+=`<section class="block" style="margin-top:0"><h3>觀念重點（${pts.length}）</h3><div class="points">${pts.join('')}</div></section>`;
+  if(mps.length)h+=`<section class="block"><h3>關聯圖（${mps.length}）</h3><div class="maps">${mps.join('')}</div></section>`;
+  if(cps.length)h+=`<section class="block"><h3>比較表（${cps.length}）</h3><div class="maps">${cps.join('')}</div></section>`;
+  if(kws.length)h+=`<section class="block"><h3>關鍵字（${kws.length}）</h3><div class="kwgrid">${kws.join('')}</div></section>`;
+  if(nums.length)h+=`<section class="block"><h3>要背的數字（${nums.length}）</h3><div class="tablewrap"><table><tbody>${nums.join('')}</tbody></table></div></section>`;
+  if(trs.length)h+=`<section class="block"><h3>易錯點（${trs.length}）</h3><ul class="traps">${trs.join('')}</ul></section>`;
+  if(qs.length)h+=`<section class="block"><h3>題目（${qs.length}）</h3><div id="pane"></div></section>`;
+  $('#main').innerHTML=h;
+  if(qs.length){st.onlyStar=false;renderQList($('#pane'),qs,true)}
+}
+function renderSearch(term){
+  const t=term.toLowerCase();
+  const qs=BANK.filter(q=>(q.q+q.o.join(' ')).toLowerCase().includes(t));
+  $('#main').innerHTML=`<div class="eyebrow">搜尋</div><h2>「${esc(term)}」找到 ${qs.length} 題</h2><div id="pane"></div>`;
+  if(qs.length){st.page=0;renderQList($('#pane'),qs,true)}else $('#pane').innerHTML='<p class="empty">沒有符合的題目，換個關鍵字試試。</p>';
+}
+
+function renderWrong(){
+  const qs=Object.keys(wrong).map(id=>BYID[id]).filter(Boolean).sort((a,b)=>wrong[b.id]-wrong[a.id]);
+  $('#main').innerHTML=`<div class="eyebrow">錯題本 · ${qs.length} 題</div><h2>答錯過的題目</h2><p class="lead">依答錯次數排序。重新答對不會自動移除，確定會了再按下方按鈕清空。</p><div id="pane"></div>${qs.length?'<p><button class="btn ghost" id="clr">清空錯題本</button> <span id="clrmsg" class="meta"></span></p>':''}`;
+  if(qs.length){renderQList($('#pane'),qs,true);
+    let armed=false;$('#clr').onclick=()=>{if(!armed){armed=true;$('#clrmsg').textContent='再按一次確認清空';return}wrong={};store.set('fm-wrong',wrong);renderWrong()}}
+  else $('#pane').innerHTML='<p class="empty">目前沒有錯題。在分類題目或模擬測驗答錯的題目會出現在這裡。</p>';
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderQuiz(){
+  const z=st.quiz;
+  if(!z){
+    $('#main').innerHTML=`<div class="eyebrow">模擬測驗</div><h2>照正式考試出 100 題</h2>
+    <div class="setup">
+      <label><input type="radio" name="scope" id="sc-exam" value="exam" checked> 正式比例：常識 50 題＋道德 50 題</label>
+      <label><input type="radio" name="scope" id="sc-c" value="c"> 只考常識 50 題</label>
+      <label><input type="radio" name="scope" id="sc-e" value="e"> 只考道德 50 題</label>
+      <label><input type="radio" name="scope" id="sc-w" value="w"> 從錯題本出題（最多 50 題）</label>
+      <label><input type="radio" name="scope" id="sc-s" value="s"> 從標記的題目出題（最多 50 題）</label>
+      <label><input type="checkbox" id="unseen"> 只出還沒作答過的題目</label>
+      <div><button class="btn" id="start">開始作答</button></div>
+    </div>`;
+    $('#start').onclick=()=>{
+      const v=document.querySelector('[name=scope]:checked').value;
+      const un=$('#unseen').checked,pool=BANK.filter(q=>!un||!seen[q.id]);
+      const C=pool.filter(q=>q.c[0]==='C'),E=pool.filter(q=>q.c[0]==='E');
+      const ids=v==='w'?Object.keys(wrong):Object.keys(star).filter(k=>k.startsWith('q:')).map(k=>k.slice(2));
+      let qs=v==='exam'?shuffle(C).slice(0,50).concat(shuffle(E).slice(0,50)):v==='c'?shuffle(C).slice(0,50):v==='e'?shuffle(E).slice(0,50):shuffle(ids.map(id=>BYID[id]).filter(q=>q&&(!un||!seen[q.id]))).slice(0,50);
+      if(!qs.length){$('#start').insertAdjacentHTML('afterend',` <span class="meta">${v==='w'?'錯題本目前是空的。':v==='s'?'還沒有標記的題目。':'沒有還沒作答過的題目了。'}</span>`);return}
+      st.quiz={qs,ans:{},done:false,t0:Date.now()};renderQuiz();
+    };return;
+  }
+  const total=z.qs.length,answered=Object.keys(z.ans).length;
+  let h=`<div class="eyebrow">模擬測驗 · ${total} 題</div><h2>${z.done?'測驗結果':'作答中'}</h2>`;
+  if(z.done){
+    const right=z.qs.filter(q=>z.ans[q.id]===q.a).length,score=Math.round(right/total*100),mins=Math.round((z.end-z.t0)/60000);
+    h+=`<div class="score"><div class="big">${score}</div><div>答對 ${right} / ${total} 題 · 用時 ${mins} 分鐘<br><span class="${score>=70?'pass':'fail'}">${score>=70?'及格':'未達 70 分'}</span></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="again">再考一次</button><label class="meta"><input type="checkbox" id="onlyw" checked> 只看答錯的</label></div></div>`;
+  }
+  h+=`<div class="qlist" id="qz"></div>`;
+  if(!z.done)h+=`<div class="qzbar"><span>已作答 <b>${answered}</b> / ${total}</span><span class="meta" id="tm"></span><button class="btn" id="submit" style="margin-left:auto">交卷</button></div>`;
+  $('#main').innerHTML=h;
+  const draw=()=>{
+    const list=z.done&&$('#onlyw')&&$('#onlyw').checked?z.qs.filter(q=>z.ans[q.id]!==q.a):z.qs;
+    $('#qz').innerHTML=list.map(q=>qCard(q,{show:z.done,picked:z.ans[q.id]||0,locked:z.done,quiz:true}).replace(`<span class="qid">${q.id}</span>`,`<span class="qid">第 ${z.qs.indexOf(q)+1} 題 · ${q.id}</span>`)).join('')||'<p class="empty">全部答對。</p>';
+    if(!z.done)$('#qz').querySelectorAll('.q').forEach(card=>card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      z.ans[card.dataset.id]=+b.dataset.k;card.querySelectorAll('.opt').forEach(x=>x.classList.toggle('picked',x===b));
+      $('.qzbar b').textContent=Object.keys(z.ans).length;
+    }));
+  };
+  draw();
+  if(z.done){$('#again').onclick=()=>{st.quiz=null;renderQuiz()};$('#onlyw').onchange=draw}
+  else{
+    let armed=false;
+    $('#submit').onclick=()=>{
+      const left=total-Object.keys(z.ans).length;
+      if(left&&!armed){armed=true;$('#submit').textContent=`還有 ${left} 題沒答，再按一次交卷`;return}
+      z.done=true;z.end=Date.now();
+      z.qs.forEach(q=>{if(z.ans[q.id])record(q,z.ans[q.id]);else{wrong[q.id]=(wrong[q.id]||0)+1;store.set('fm-wrong',wrong)}});
+      renderQuiz();
+    };
+    const tick=()=>{const el=$('#tm');if(!el||z.done)return;const s=Math.floor((Date.now()-z.t0)/1000);el.textContent=`${Math.floor(s/60)} 分 ${String(s%60).padStart(2,'0')} 秒`;setTimeout(tick,1000)};tick();
+  }
+}
+</script>
+<script src="i18n.js"></script>
+
