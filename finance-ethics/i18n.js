@@ -66,17 +66,21 @@
     '題 · 60 題／70 分及格': 'questions · 60 per exam · pass at 70', '題 · 80 題／70 分及格': 'questions · 80 per exam · pass at 70',
     '官方考古題': 'Official past papers', '第 12–18、21–23 屆': 'rounds 12–18, 21–23', '115 年第 2、5 次': '2026 #2 and #5',
     // finance page: header / footer / long text
-    '官方題庫': 'Official bank, ROC year', '年版 ·': 'edition ·', '題 · 適用至': 'questions · valid until (ROC date)',
-    '題目與答案取自證基會公告之 113 年版題庫（金融市場常識 504 題、職業道德 616 題），已套用 113.9.23 題庫修正公告（道德第 279 題答案改為 4）。觀念整理依題庫答案歸納，實際規定以主管機關公告為準。練習紀錄只存在這台裝置的瀏覽器。':
-      'Questions and answers come from the 2024 (ROC 113) question bank published by the Securities & Futures Institute (SFI): 504 market-knowledge and 616 ethics questions, with the 2024-09-23 correction applied (ethics Q279 answer changed to 4). Study notes are summarised from the bank\'s answers; official rules prevail. Your progress is saved only in this browser.',
-    '考題全部出自這份公開題庫。建議順序：先讀每一類的「觀念整理」（底線字是關鍵字，滑鼠移上去會出現定義），再看「關聯圖與比較」把容易混淆的觀念對照清楚，接著到「題目」逐題作答確認，最後用模擬測驗（常識、道德各 50 題）檢查。答錯的題目會自動收進錯題本。':
-      'Every exam question comes from this public bank. Suggested order: read each category\'s Notes (underlined words are keywords; hover to see the definition), then Maps & tables to sort out easily confused ideas, then answer the Questions, and finish with a mock exam (50 knowledge + 50 ethics). Wrong answers go to Mistakes automatically.',
-    '沒有歷屆試題可比：': 'No past papers to compare: ',
-    '這一科官方不公布每次考試的試卷，每次 100 題都直接從公開題庫抽出，所以今年的考題和 113 年版題庫是百分之百重疊。網路上標成「115 年」的試卷，其實是把題庫按順序切成每份 50 題，不是真正考過的試卷。':
-      'the organisers do not publish individual papers. Each 100-question exam is drawn straight from the public bank, so this year\'s exam overlaps the 2024 bank 100%. "2026 papers" found online are just the bank cut into sets of 50, not real past papers.',
-    '兩版題庫的差異：': 'Old vs new bank: ',
-    '今年考試不會出這些題目，只有 116 年 1 月 1 日之後應考才需要。改寫和換題的題目可以按「對照 113 年版」看舊題。分類是依舊題或題目內容推定的。':
-      'These are not in this year\'s exam; you only need them for exams from 2027-01-01. For rewritten or replaced questions, press "Compare with 2024" to see the old one. Categories are inferred from the old question or the content.',
+    '官方題庫': 'Official bank, ROC year', '年版 ·': 'edition ·', '題 · 適用': 'questions · for exams from (ROC date)', '起': '',
+    '題目與答案取自證基會公告之 116 年版題庫（金融市場常識 558 題、職業道德 616 題），已套用 115.12.10 題庫修訂表（常識第 522、543 題，道德第 279 題）。觀念整理依題庫答案歸納，實際規定以主管機關公告為準。練習紀錄只存在這台裝置的瀏覽器。':
+      'Questions and answers come from the 2027 (ROC 116) question bank published by the Securities & Futures Institute (SFI): 558 market-knowledge and 616 ethics questions, with the 2026-12-10 corrections applied (knowledge Q522 and Q543, ethics Q279). Study notes are summarised from the bank\'s answers; official rules prevail. Your progress is saved only in this browser.',
+    '考題全部出自這份公開題庫。建議順序：先讀每一類的「觀念整理」（底線字是關鍵字，滑鼠移上去會出現定義），再看「關聯圖與比較」把容易混淆的觀念對照清楚，接著到「題目」逐題作答確認，最後用模擬測驗（常識、道德各 50 題）檢查。標有「116 新考點」的重點是新題庫才有的內容。答錯的題目會自動收進錯題本。':
+      'Every exam question comes from this public bank. Suggested order: read each category\'s Notes (underlined words are keywords; hover to see the definition), then Maps & tables to sort out easily confused ideas, then answer the Questions, and finish with a mock exam (50 knowledge + 50 ethics). Points tagged "New topic (2027)" are only in the new bank. Wrong answers go to Mistakes automatically.',
+    '之前念的大多還有用：': 'Most earlier study still counts: ',
+    '最省時間的念法：': 'Quickest way to catch up: ',
+    '116 年版和 113 年版的重疊程度': 'How much the 2027 bank keeps from 2024',
+    '116 年版新增與改寫的題目': 'New and rewritten questions in the 2027 bank',
+    '這些題目和 113 年版不同，念過舊題庫的話先補這一頁最快。改寫和換題的題目可以按「對照 113 年版」看舊題。分類是依舊題或題目內容推定的。':
+      'These differ from the 2024 bank. If you studied the old bank, start here. For rewritten or replaced questions, press "Compare with 2024" to see the old one. Categories are inferred from the old question or the content.',
+    '沒有符合條件的 116 年新題。': 'No 2027 changes match these filters.',
+    '113 年舊題，不會考': 'Old 2024 question, no longer asked',
+    '只看 116 年新題': '2027 changes only',
+    '只考 116 年新題與改寫題（50 題）': '2027 new and rewritten only, 50 questions',
     '把滑鼠移到內文的底線字上也能看到定義。可以用上方搜尋框找題目，或在下面篩選名詞。': 'You can also hover over underlined words to see definitions. Use the search box above for questions, or filter terms below.',
     // shared long text
     '把滑鼠移到內文的底線字上也能看到定義。': 'You can also hover over underlined words to see definitions.',
@@ -102,23 +106,20 @@
 
   /* Pattern rewrites, applied in order to the whole text node. */
   const RE = [
-    [/116 年版（116\/1\/1 起適用）沿用 113 年版的程度如下。/g, 'How much of the 2024 bank the 2027 bank (valid from 2027-01-01) keeps is shown below. '],
-    [/常識新增 (\d+) 題新題，道德只換了 (\d+) 題。/g, 'Knowledge adds $1 new questions; ethics replaces only $2. '],
-    [/如果考試延到明年，看完 113 年版之後，再讀「116 年新題」頁的 (\d+) 題就能補齊差異。/g, 'If you sit the exam next year, finish the 2024 bank, then read the $1 questions on the "2027 changes" page.'],
-    [/116 年版常識 (\d+) 題（113 年版 (\d+) 題，刪除 (\d+) 題）；道德 (\d+) 題（刪除 (\d+) 題）。/g, '2027 bank: $1 knowledge questions (2024 bank: $2, $3 removed); $4 ethics questions ($5 removed). '],
-    [/113 年版裡 116 年版刪掉的題目，在題目卡上標有「116 年版刪除」。/g, '2024 questions dropped from the 2027 bank are tagged "Removed in 2027 bank".'],
+    [/^116 年版常識有 (\d+) 題新題，道德有 (\d+) 題，其餘多半沿用。你在 113 年版做過、這次沿用的題目，作答紀錄和 ☆ 都保留。$/, 'the 2027 bank has $1 new knowledge questions and $2 new ethics questions; most of the rest is kept. Answers and stars on kept questions carry over from the 2024 version.'],
+    [/^先讀「116 年新題」頁的 (\d+) 題，再回分類學習補沒做過的。官方不公布每次考試的試卷，每次 100 題都直接從公開題庫抽出。$/, 'read the $1 questions on the "2027 changes" page first, then go back to Study by topic for anything you have not done. The organisers do not publish individual papers; each 100-question exam is drawn straight from the public bank.'],
+    [/^116 年版常識 (\d+) 題（113 年版 (\d+) 題），道德 (\d+) 題。113 年版刪掉的舊題已移出學習清單與模擬測驗，只能從改寫題的「對照 113 年版」打開。$/, '2027 bank: $1 knowledge questions (2024 bank: $2) and $3 ethics questions. Questions dropped from the 2024 bank are no longer in the study lists or mock exams; open them only through "Compare with 2024".'],
+    [/^在觀念整理、關鍵字、要背的數字、易錯點、關聯圖、比較表和題目旁按 ☆ 就會收進這裡；再按一次 ★ 取消。標記只存在這台裝置的瀏覽器。另有 (\d+) 題標記的是 113 年舊題，116 年不會考，已不列出。$/, 'Press ☆ next to a note, keyword, number, pitfall, map, table or question to collect it here; press ★ again to remove it. Stars are saved only in this browser. $1 starred question(s) from the 2024 bank are no longer asked and are not listed.'],
+    [/116 新考點/g, 'New topic (2027)'], [/116 新題/g, 'New in 2027'],
+    [/舊常(\d+)/g, '2024 K$1'], [/舊道(\d+)/g, '2024 E$1'],
     [/新常(\d+)/g, '2027 K$1'], [/新道(\d+)/g, '2027 E$1'],
     [/(\d{3}) ?年第(\d+)次補考/g, (m, y, n) => `${roc(y)} #${n} (make-up)`],
     [/(\d{3}) ?年第(\d+)次/g, (m, y, n) => `${roc(y)} #${n}`],
     [/(\d{3})–(\d{3}) 年共 (\d+) 次/g, (m, a, b, n) => `${roc(a)}–${roc(b)}, ${n} sittings`],
     [/第 ?(\d+)[–-](\d+) ?屆/g, 'rounds $1–$2'],
     [/第 ?(\d+) ?屆/g, 'Round $1'],
-    [/116 年版刪除/g, 'Removed in 2027 bank'],
     [/116 年版題庫/g, '2027 bank'],
-    [/116 年起新增與改寫的題目/g, 'New and rewritten questions from 2027'],
     [/116 年新題/g, '2027 changes'],
-    [/116 年版常識/g, '2027 bank: knowledge'],
-    [/（113 年版/g, '(2024 bank:'],
     [/對照 113 年版/g, 'Compare with 2024'],
     [/116 新增/g, 'New in 2027'],
     [/第 ?(\d+) ?題/g, 'Q$1'],
@@ -174,6 +175,8 @@
     if (!CJK.test(s)) return null;
     const t = s.trim();
     let r = EXACT[t];
+    const opt = t.match(/^(.+)（(\d+)）$/);
+    if (r === undefined && opt && EXACT[opt[1]]) r = `${EXACT[opt[1]]} (${opt[2]})`;
     if (r === undefined) {
       r = t;
       for (const [re, f] of RE) r = r.replace(re, f);
@@ -193,13 +196,13 @@
   function doNode(n) {
     if (n.nodeType === 3) {
       const p = n.parentElement;
-      if (!p || p.closest(SKIP)) return;
+      if (!p || (p.closest(SKIP) && !p.matches('.tag'))) return;
       if (!orig.has(n)) { if (!CJK.test(n.nodeValue)) return; orig.set(n, n.nodeValue); }
       const zh = orig.get(n);
       const v = lang === 'en' ? (translate(zh) ?? zh) : zh;
       if (n.nodeValue !== v) n.nodeValue = v;
     } else if (n.nodeType === 1) {
-      if (n.matches(SKIP)) return;
+      if (n.matches(SKIP)) { n.querySelectorAll('.tag').forEach(t => t.childNodes.forEach(doNode)); return; }
       for (const a of ATTRS) {
         const k = 'data-zh-' + a;
         if (!n.hasAttribute(a)) continue;

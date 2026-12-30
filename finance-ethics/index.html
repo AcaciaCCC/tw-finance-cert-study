@@ -178,6 +178,8 @@ mark.kw{background:none;color:inherit;font-weight:700;border-bottom:2px solid va
 .cmp table{min-width:520px}
 .cmp h4{font-family:var(--f-display);font-size:17px;margin:0 0 10px}
 
+.point h4 .tag,.map h4 .tag,.cmp h4 .tag,.kwi b .tag,.traps .tag,td .tag{margin-inline:6px 4px;font-family:inherit;vertical-align:middle;white-space:nowrap}
+
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(10,15,13,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .modal .q{max-width:640px;width:100%;max-height:85vh;overflow:auto}
@@ -196,7 +198,7 @@ footer{color:var(--muted);font-size:12px;padding-block:20px 40px;border-top:1px 
   <header class="top">
     <div class="brand">
       <h1>金融市場常識與職業道德</h1>
-      <span class="meta">官方題庫 <b>113</b> 年版 · <b>1,120</b> 題 · 適用至 <b>115/12/31</b></span>
+      <span class="meta">官方題庫 <b>116</b> 年版 · <b>1,174</b> 題 · 適用 <b>116/1/1</b> 起</span>
     </div>
     <nav class="modes" aria-label="功能">
       <button class="mode" data-go="home">總覽</button>
@@ -214,7 +216,7 @@ footer{color:var(--muted);font-size:12px;padding-block:20px 40px;border-top:1px 
     <aside class="side" id="side" aria-label="分類"></aside>
     <main id="main"><p class="empty">載入題庫中…</p></main>
   </div>
-  <footer>題目與答案取自證基會公告之 113 年版題庫（金融市場常識 504 題、職業道德 616 題），已套用 113.9.23 題庫修正公告（道德第 279 題答案改為 4）。觀念整理依題庫答案歸納，實際規定以主管機關公告為準。練習紀錄只存在這台裝置的瀏覽器。</footer>
+  <footer>題目與答案取自證基會公告之 116 年版題庫（金融市場常識 558 題、職業道德 616 題），已套用 115.12.10 題庫修訂表（常識第 522、543 題，道德第 279 題）。觀念整理依題庫答案歸納，實際規定以主管機關公告為準。練習紀錄只存在這台裝置的瀏覽器。</footer>
 </div>
 <div id="modal" class="modal" hidden></div>
 
@@ -253,9 +255,20 @@ function starBtn(key){const on=!!star[key];return `<button class="star${on?' on'
 function record(q,k){const ok=k===q.a;seen[q.id]={k,ok};store.set('fm-seen',seen);
   if(ok){done[q.id]=1;store.set('fm-done',done)}else{wrong[q.id]=(wrong[q.id]||0)+1;store.set('fm-wrong',wrong)}}
 
+// 113 年版的紀錄搬到 116 年版：同一題沿用；已刪除或換題的舊題改記在「舊」題號下
+function migrate(mig){
+  for(const [o,k] of [[seen,'fm-seen'],[done,'fm-done'],[wrong,'fm-wrong']]){let c=0;for(const i in o)if(mig[i]){if(!(mig[i] in o))o[mig[i]]=o[i];delete o[i];c=1}if(c)store.set(k,o)}
+  let c=0;for(const s in star){const t=s.startsWith('q:')?(mig[s.slice(2)]?'q:'+mig[s.slice(2)]:''):mig[s];if(t){star[t]=1;delete star[s];c=1}}if(c)store.set('fm-star',star);
+}
+const cur=i=>BYID[i]&&!BYID[i].arc;
+const curCount=o=>Object.keys(o).filter(cur).length;
+const starCount=()=>Object.keys(star).filter(k=>k.startsWith('q:')?cur(k.slice(2)):NKEYS.has(k)).length;
+const NKEYS=new Set();
+function buildKeys(){for(const [c,n] of Object.entries(NOTES)){(n.points||[]).forEach(x=>NKEYS.add('p:'+c+':'+x.title));(n.traps||[]).forEach(x=>NKEYS.add('t:'+c+':'+x.text.slice(0,40)));(n.keywords||[]).forEach(x=>NKEYS.add('k:'+c+':'+x.term));(n.numbers||[]).forEach(x=>NKEYS.add('n:'+c+':'+x.k));(n.maps||[]).forEach(x=>NKEYS.add('m:'+c+':'+x.title));(n.compare||[]).forEach(x=>NKEYS.add('c:'+c+':'+x.title))}}
+
 Promise.all([fetch('bank.json').then(r=>r.json()),fetch('notes.json').then(r=>r.json()).catch(()=>({}))]).then(([b,n])=>{
-  BANK=b.q;CATS=b.cats;NOTES=n;V116=b.v116||{q:[],summary:{}};V116.q.forEach(q=>{BYID[q.id]=q});
-  BANK.forEach(q=>{BYID[q.id]=q;(BYCAT[q.c]=BYCAT[q.c]||[]).push(q)});buildKW();
+  BANK=b.q;CATS=b.cats;NOTES=n;V116={q:b.q.filter(q=>q.kind),summary:b.summary||{}};b.arc.forEach(q=>{BYID[q.id]=q});migrate(b.mig||{});
+  BANK.forEach(q=>{BYID[q.id]=q;(BYCAT[q.c]=BYCAT[q.c]||[]).push(q)});buildKW();buildKeys();
   buildSide();route();
 }).catch(()=>{$('#main').innerHTML='<p class="empty">題庫檔案沒有載入成功，請重新整理頁面。</p>'});
 
@@ -281,7 +294,7 @@ document.addEventListener('click',e=>{
     document.querySelectorAll('[data-star]').forEach(b=>{if(b.dataset.star!==k)return;const on=!!star[k];b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);b.title=on?'取消標記':'標記為要複習';const box=b.closest('.point,.kwi,.q,.map,.cmp');if(box)box.classList.toggle('starred',on)});return}
 });
 $('#cat-select').addEventListener('change',e=>{location.hash=e.target.value});
-window.addEventListener('hashchange',()=>{st.page=0;route()});
+window.addEventListener('hashchange',()=>{st.page=0;st.onlyNew=false;route()});
 let sTimer;$('#q-search').addEventListener('input',e=>{clearTimeout(sTimer);sTimer=setTimeout(()=>{if(e.target.value.trim())renderSearch(e.target.value.trim());else route()},200)});
 
 function route(){
@@ -295,20 +308,20 @@ function route(){
 }
 
 function renderHome(){
-  const nW=Object.keys(wrong).length,nD=Object.keys(done).length;
+  const nW=curCount(wrong),nD=curCount(done);
   let h=`<div class="eyebrow">考前總覽</div><h2>先看考試規則，再依分類念</h2>
   <dl class="info">
     <div><dt>題型</dt><dd>100 <small>題四選一</small></dd></div>
     <div><dt>時間</dt><dd>60 <small>分鐘</small></dd></div>
     <div><dt>及格</dt><dd>70 <small>分，不倒扣</small></dd></div>
-    <div><dt>常識／道德</dt><dd>504 / 616 <small>題</small></dd></div>
-    <div><dt>已作答</dt><dd>${Object.keys(seen).filter(i=>BYID[i]&&!BYID[i].kind).length} <small>/ 1,120</small></dd></div>
-    <div><dt>你答對過</dt><dd>${nD} <small>/ 1,120</small></dd></div>
-    <div><dt>我的標記</dt><dd>${Object.keys(star).length} <small>項</small></dd></div>
+    <div><dt>常識／道德</dt><dd>558 / 616 <small>題</small></dd></div>
+    <div><dt>已作答</dt><dd>${curCount(seen)} <small>/ 1,174</small></dd></div>
+    <div><dt>你答對過</dt><dd>${nD} <small>/ 1,174</small></dd></div>
+    <div><dt>我的標記</dt><dd>${starCount()} <small>項</small></dd></div>
     <div><dt>錯題本</dt><dd>${nW} <small>題</small></dd></div>
   </dl>
   ${overlapHtml()}
-  <p class="lead">考題全部出自這份公開題庫。建議順序：先讀每一類的「觀念整理」（底線字是關鍵字，滑鼠移上去會出現定義），再看「關聯圖與比較」把容易混淆的觀念對照清楚，接著到「題目」逐題作答確認，最後用模擬測驗（常識、道德各 50 題）檢查。答錯的題目會自動收進錯題本。</p>`;
+  <p class="lead">考題全部出自這份公開題庫。建議順序：先讀每一類的「觀念整理」（底線字是關鍵字，滑鼠移上去會出現定義），再看「關聯圖與比較」把容易混淆的觀念對照清楚，接著到「題目」逐題作答確認，最後用模擬測驗（常識、道德各 50 題）檢查。標有「116 新考點」的重點是新題庫才有的內容。答錯的題目會自動收進錯題本。</p>`;
   for(const part of['常識','道德']){
     h+=`<section class="block"><h3>${part==='常識'?'金融市場常識':'職業道德'}</h3><div class="catgrid">`;
     CATS.filter(c=>c.part===part).forEach(c=>{
@@ -328,13 +341,13 @@ function bodyHtml(t,cid){
 function kwToggle(){return `<button class="kwtoggle" id="kwt">${st.kwOn?'隱藏關鍵字標示':'顯示關鍵字標示'}</button>`}
 function bindKwToggle(re){const b=$('#kwt');if(b)b.onclick=()=>{st.kwOn=!st.kwOn;store.set('fm-kw',st.kwOn);re()}}
 function mapHtml(m,cid,lab){
-  const key='m:'+cid+':'+m.title,cls=`map${star[key]?' starred':''}`,head=`${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(m.title)}</h4>${starBtn(key)}</div>`;
+  const key='m:'+cid+':'+m.title,cls=`map${star[key]?' starred':''}`,head=`${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(m.title)}${m.new?NEWTAG:''}</h4>${starBtn(key)}</div>`;
   if(m.type==='flow')return `<div class="${cls}">${head}<div class="flow">${(m.steps||[]).map(s=>`<div class="st"><div><b>${esc(s.label)}</b><span>${esc(s.desc||'')}</span></div></div>`).join('')}</div>${m.refs?`<div style="margin-top:10px">${refBtns(m.refs)}</div>`:''}</div>`;
   return `<div class="${cls}">${head}<div class="tree"><div class="root">${esc(m.center||m.title)}</div><div class="brs">${(m.branches||[]).map(b=>`<div class="br"><div>${esc(b.label)}</div><ul>${(b.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${b.refs&&b.refs.length?refBtns(b.refs):''}</div>`).join('')}</div></div>${m.refs?`<div style="margin-top:10px">${refBtns(m.refs)}</div>`:''}</div>`;
 }
 function cmpHtml(t,cid,lab){
   const key='c:'+cid+':'+t.title;
-  return `<div class="cmp${star[key]?' starred':''}">${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(t.title)}</h4>${starBtn(key)}</div><div class="tablewrap"><table><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.refs?`<div style="margin-top:8px">${refBtns(t.refs)}</div>`:''}</div>`;
+  return `<div class="cmp${star[key]?' starred':''}">${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(t.title)}${t.new?NEWTAG:''}</h4>${starBtn(key)}</div><div class="tablewrap"><table><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.refs?`<div style="margin-top:8px">${refBtns(t.refs)}</div>`:''}</div>`;
 }
 function renderTerms(){
   let h=`<div class="eyebrow">名詞索引</div><h2>各類關鍵字一覽</h2><p class="lead">把滑鼠移到內文的底線字上也能看到定義。可以用上方搜尋框找題目，或在下面篩選名詞。</p><div class="search" style="max-width:360px;margin:0 0 18px"><input id="tfilter" type="search" placeholder="篩選名詞或定義" aria-label="篩選名詞"></div><div id="tlist"></div>`;
@@ -350,13 +363,13 @@ function renderCat(id){
   if(n&&n.summary)h+=`<p class="lead">${esc(n.summary)}</p>`;
   h+=`<div class="subtabs" role="tablist"><button role="tab" aria-selected="${st.sub==='notes'}" data-sub="notes">觀念整理</button><button role="tab" aria-selected="${st.sub==='charts'}" data-sub="charts">關聯圖與比較</button><button role="tab" aria-selected="${st.sub==='qs'}" data-sub="qs">題目（${qs.length}）</button></div><div id="pane"></div>`;
   $('#main').innerHTML=h;
-  $('#main').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.sub;st.page=0;renderCat(id)});
+  $('#main').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.sub;st.page=0;st.onlyNew=false;renderCat(id)});
   if(st.sub==='notes'){
     if(!n){$('#pane').innerHTML='<p class="empty">這一類的觀念整理還沒完成，可以先看題目。</p>';return}
     let p='';
     if(KW[id]&&KW[id].length)p+=`<div class="kwhead"><h3>關鍵字</h3>${kwToggle()}</div><div class="kwgrid">${KW[id].map(k=>kwHtml(id,k)).join('')}</div><div class="kwhead"><h3>觀念整理</h3><span class="meta">按 ☆ 可以把要複習的重點收進「我的標記」</span></div>`;
     p+=`<div class="points">${n.points.map(pt=>pointHtml(id,pt)).join('')}</div>`;
-    if(n.numbers&&n.numbers.length)p+=`<section class="block"><h3>要背的數字</h3><div class="tablewrap"><table><thead><tr><th></th><th>項目</th><th>數值</th><th>題號</th></tr></thead><tbody>${n.numbers.map(x=>`<tr><td>${starBtn('n:'+id+':'+x.k)}</td><td>${esc(x.k)}</td><td class="v">${esc(x.v)}</td><td>${refBtns(x.refs)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    if(n.numbers&&n.numbers.length)p+=`<section class="block"><h3>要背的數字</h3><div class="tablewrap"><table><thead><tr><th></th><th>項目</th><th>數值</th><th>題號</th></tr></thead><tbody>${n.numbers.map(x=>`<tr><td>${starBtn('n:'+id+':'+x.k)}</td><td>${esc(x.k)}${x.new?NEWTAG:''}</td><td class="v">${esc(x.v)}</td><td>${refBtns(x.refs)}</td></tr>`).join('')}</tbody></table></div></section>`;
     if(n.traps&&n.traps.length)p+=`<section class="block"><h3>易錯點</h3><ul class="traps">${n.traps.map(t=>trapHtml(id,t)).join('')}</ul></section>`;
     $('#pane').innerHTML=p;bindKwToggle(()=>renderCat(id));
   }else if(st.sub==='charts'){
@@ -368,18 +381,19 @@ function renderCat(id){
   }else renderQList($('#pane'),qs,true);
 }
 
-function kwHtml(cid,k){const key='k:'+cid+':'+k.term;return `<div class="kwi${star[key]?' starred':''}"><div class="ph"><b>${esc(k.term)}</b>${starBtn(key)}</div><span>${esc(k.def)}</span></div>`}
-function pointHtml(cid,pt,lab){const key='p:'+cid+':'+pt.title;return `<div class="point${star[key]?' starred':''}">${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(pt.title)}</h4>${starBtn(key)}</div>${bodyHtml(pt.body,cid)}${refBtns(pt.refs)}</div>`}
-function trapHtml(cid,t){return `<li><span>${hl(t.text,cid)}</span>${refBtns(t.refs)}${starBtn('t:'+cid+':'+t.text.slice(0,40))}</li>`}
+function kwHtml(cid,k){const key='k:'+cid+':'+k.term;return `<div class="kwi${star[key]?' starred':''}"><div class="ph"><b>${esc(k.term)}${k.new?NEWTAG:''}</b>${starBtn(key)}</div><span>${esc(k.def)}</span></div>`}
+function pointHtml(cid,pt,lab){const key='p:'+cid+':'+pt.title;return `<div class="point${star[key]?' starred':''}">${lab?`<div class="qcat">${esc(lab)}</div>`:''}<div class="ph"><h4>${esc(pt.title)}${pt.new?NEWTAG:''}</h4>${starBtn(key)}</div>${bodyHtml(pt.body,cid)}${refBtns(pt.refs)}</div>`}
+function trapHtml(cid,t){return `<li><span>${t.new?NEWTAG:''}${hl(t.text,cid)}</span>${refBtns(t.refs)}${starBtn('t:'+cid+':'+t.text.slice(0,40))}</li>`}
 const PER=30;
 function renderQList(el,allQs,practice){
-  const qs=allQs.filter(q=>(!st.hideSeen||!seen[q.id])&&(!st.onlyStar||star['q:'+q.id]));
+  const qs=allQs.filter(q=>(!st.hideSeen||!seen[q.id])&&(!st.onlyStar||star['q:'+q.id])&&(!st.onlyNew||q.kind));
   const nSeen=allQs.filter(q=>seen[q.id]).length;
   const pages=Math.ceil(qs.length/PER),pg=Math.min(st.page,pages-1),slice=qs.slice(pg*PER,pg*PER+PER);
-  el.innerHTML=`<div class="qtools"><label><input type="checkbox" id="showans" ${st.showAns?'checked':''}> 直接顯示答案</label><label><input type="checkbox" id="hideseen" ${st.hideSeen?'checked':''}> 隱藏已作答（${nSeen}）</label><label><input type="checkbox" id="onlystar" ${st.onlyStar?'checked':''}> 只看標記的題目</label>${kwToggle()}</div>${qs.length?'':`<p class="empty">${st.onlyStar?'這裡沒有標記的題目。':'這裡的題目都作答過了。取消「隱藏已作答」可以重看。'}</p>`}<div class="qlist">${slice.map(q=>seen[q.id]?qCard(q,{show:true,picked:seen[q.id].k}):qCard(q,{show:st.showAns})).join('')}</div>${pages>1?`<div class="pager">${Array.from({length:pages},(_,i)=>`<button class="btn ${i===pg?'':'ghost'}" data-pg="${i}">${i*PER+1}–${Math.min((i+1)*PER,qs.length)}</button>`).join('')}</div>`:''}`;
+  el.innerHTML=`<div class="qtools"><label><input type="checkbox" id="showans" ${st.showAns?'checked':''}> 直接顯示答案</label><label><input type="checkbox" id="hideseen" ${st.hideSeen?'checked':''}> 隱藏已作答（${nSeen}）</label><label><input type="checkbox" id="onlystar" ${st.onlyStar?'checked':''}> 只看標記的題目</label><label><input type="checkbox" id="onlynew" ${st.onlyNew?'checked':''}> 只看 116 年新題</label>${kwToggle()}</div>${qs.length?'':`<p class="empty">${st.onlyNew?'沒有符合條件的 116 年新題。':st.onlyStar?'這裡沒有標記的題目。':'這裡的題目都作答過了。取消「隱藏已作答」可以重看。'}</p>`}<div class="qlist">${slice.map(q=>seen[q.id]?qCard(q,{show:true,picked:seen[q.id].k}):qCard(q,{show:st.showAns})).join('')}</div>${pages>1?`<div class="pager">${Array.from({length:pages},(_,i)=>`<button class="btn ${i===pg?'':'ghost'}" data-pg="${i}">${i*PER+1}–${Math.min((i+1)*PER,qs.length)}</button>`).join('')}</div>`:''}`;
   el.querySelector('#showans').onchange=e=>{st.showAns=e.target.checked;renderQList(el,allQs,practice)};
   el.querySelector('#hideseen').onchange=e=>{st.hideSeen=e.target.checked;store.set('fm-hideseen',st.hideSeen);st.page=0;renderQList(el,allQs,practice)};
   el.querySelector('#onlystar').onchange=e=>{st.onlyStar=e.target.checked;st.page=0;renderQList(el,allQs,practice)};
+  el.querySelector('#onlynew').onchange=e=>{st.onlyNew=e.target.checked;st.page=0;renderQList(el,allQs,practice)};
   bindKwToggle(()=>renderQList(el,allQs,practice));
   el.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{st.page=+b.dataset.pg;renderQList(el,allQs,practice);el.scrollIntoView()});
   bindPractice(el);
@@ -391,7 +405,7 @@ function qCard(q,{show=false,picked=0,locked=false,quiz=false}={}){
     if(show&&picked===k&&k!==q.a)cls+=' wrong';
     return `<button class="${cls}" data-k="${k}" ${locked?'disabled':''}><span class="bub">${k}</span><span>${hl(o,q.c)}</span></button>`}).join('');
   const sk='q:'+q.id,sv=seen[q.id];
-  return `<article class="q${!quiz&&star[sk]?' starred':''}" data-id="${q.id}"${quiz?' data-quiz="1"':''}><div class="qh">${quiz?'':starBtn(sk)}<span class="qid">${q.id}</span>${sv&&!quiz?`<span class="tag ${sv.ok?'seen-ok':'seen-bad'}">${sv.ok?'已作答・答對':'已作答・答錯'}</span>`:''}<span class="qcat">${esc(catName(q.c))}</span>${q.gone&&!quiz?'<span class="tag gone" title="116 年版題庫已刪除或改寫這一題">116 年版刪除</span>':''}${q.kind&&!quiz?`<span class="tag k-${q.kind}">${KIND[q.kind]}</span>${q.old?`<button class="ref" data-id="${q.old}">對照 113 年版 ${q.old}</button>`:''}`:''}${wrong[q.id]?`<span class="qid">錯 ${wrong[q.id]} 次</span>`:''}${!quiz&&!show?'<button class="reveal">看答案</button>':''}</div><div class="qstem">${hl(q.q,q.c)}</div><div class="opts">${opts}</div>${show&&q.fix?`<div class="fix">${esc(q.fix)}</div>`:''}</article>`;
+  return `<article class="q${!quiz&&star[sk]?' starred':''}" data-id="${q.id}"${quiz?' data-quiz="1"':''}><div class="qh">${quiz?'':starBtn(sk)}<span class="qid">${q.id}</span>${sv&&!quiz?`<span class="tag ${sv.ok?'seen-ok':'seen-bad'}">${sv.ok?'已作答・答對':'已作答・答錯'}</span>`:''}<span class="qcat">${esc(catName(q.c))}</span>${q.arc?'<span class="tag gone" title="116 年版題庫已刪除或改寫這一題">113 年舊題，不會考</span>':''}${q.kind&&!quiz?`<span class="tag k-${q.kind}">${KIND[q.kind]}</span>${q.old?`<button class="ref" data-id="${q.old}">對照 113 年版</button>`:''}`:''}${wrong[q.id]?`<span class="qid">錯 ${wrong[q.id]} 次</span>`:''}${!quiz&&!show?'<button class="reveal">看答案</button>':''}</div><div class="qstem">${hl(q.q,q.c)}</div><div class="opts">${opts}</div>${show&&q.fix?`<div class="fix">${esc(q.fix)}</div>`:''}</article>`;
 }
 function bindPractice(el){
   el.querySelectorAll('.q:not([data-quiz])').forEach(card=>{
@@ -414,28 +428,29 @@ function openRef(id){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden){$('#modal').hidden=true}});
 
-const KIND={added:'116 新增',replaced:'同題號換新題',rewrite:'改寫',edit:'小幅修字',ans:'答案不同'};
+const KIND={added:'116 新增',replaced:'116 新題',rewrite:'改寫',edit:'小幅修字',ans:'答案不同'};
+const NEWTAG='<span class="tag k-added">116 新考點</span>';
 function overlapHtml(){
   const s=V116.summary;if(!s.C)return'';
   const row=(lab,x)=>{const t=x.total116,same=x.same,ed=(x.edit||0)+(x.ans||0),rw=x.rewrite||0,nw=(x.replaced||0)+(x.added||0);
     const pc=v=>(v/t*100).toFixed(1);
     return `<div class="barrow"><span>${lab}</span><div class="track" title="完全相同 ${same}、小幅修字 ${ed}、改寫 ${rw}、新題 ${nw}"><i class="c-same" style="width:${pc(same)}%"></i><i class="c-edit" style="width:${pc(ed)}%"></i><i class="c-rewrite" style="width:${pc(rw)}%"></i><i class="c-new" style="width:${pc(nw)}%"></i></div><span>${Math.round((same+ed)/t*100)}% 沿用</span></div>`};
   const C=s.C,E=s.E,newC=(C.replaced||0)+(C.added||0),newE=(E.replaced||0)+(E.added||0);
-  return `<section class="block" style="margin-top:0"><h3>歷屆考題與題庫的重疊程度</h3>
-  <div class="verdict"><p><strong>沒有歷屆試題可比：</strong>這一科官方不公布每次考試的試卷，每次 100 題都直接從公開題庫抽出，所以今年的考題和 113 年版題庫是百分之百重疊。網路上標成「115 年」的試卷，其實是把題庫按順序切成每份 50 題，不是真正考過的試卷。</p>
-  <p><strong>兩版題庫的差異：</strong>116 年版（116/1/1 起適用）沿用 113 年版的程度如下。常識新增 ${newC} 題新題，道德只換了 ${newE} 題。如果考試延到明年，看完 113 年版之後，再讀「116 年新題」頁的 ${V116.q.length} 題就能補齊差異。</p></div>
+  return `<section class="block" style="margin-top:0"><h3>116 年版和 113 年版的重疊程度</h3>
+  <div class="verdict"><p><strong>之前念的大多還有用：</strong>116 年版常識有 ${newC} 題新題，道德有 ${newE} 題，其餘多半沿用。你在 113 年版做過、這次沿用的題目，作答紀錄和 ☆ 都保留。</p>
+  <p><strong>最省時間的念法：</strong>先讀「116 年新題」頁的 ${V116.q.length} 題，再回分類學習補沒做過的。官方不公布每次考試的試卷，每次 100 題都直接從公開題庫抽出。</p></div>
   <div class="bars">${row('金融市場常識',C)}${row('職業道德',E)}
   <div class="legend"><span><i class="c-same"></i>完全相同</span><span><i class="c-edit"></i>小幅修字</span><span><i class="c-rewrite"></i>同一考點改寫</span><span><i class="c-new"></i>新題</span></div></div>
-  <p class="meta">116 年版常識 ${C.total116} 題（113 年版 ${C.total113} 題，刪除 ${C.removed} 題）；道德 ${E.total116} 題（刪除 ${E.removed} 題）。113 年版裡 116 年版刪掉的題目，在題目卡上標有「116 年版刪除」。</p></section>`;
+  <p class="meta">116 年版常識 ${C.total116} 題（113 年版 ${C.total113} 題），道德 ${E.total116} 題。113 年版刪掉的舊題已移出學習清單與模擬測驗，只能從改寫題的「對照 113 年版」打開。</p></section>`;
 }
 function renderV116(){
   const f=st.v116f||'all';
-  const qs=V116.q.filter(q=>f==='all'||(f==='C'||f==='E'?q.part===f:q.kind===f||(f==='new'&&(q.kind==='added'||q.kind==='replaced'))));
+  const qs=V116.q.filter(q=>f==='all'||(f==='C'||f==='E'?q.c[0]===f:q.kind===f||(f==='new'&&(q.kind==='added'||q.kind==='replaced'))));
   const btn=(k,l)=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`;
-  $('#main').innerHTML=`<div class="eyebrow">116 年版題庫 · ${V116.q.length} 題有變動</div><h2>116 年起新增與改寫的題目</h2><p class="lead">今年考試不會出這些題目，只有 116 年 1 月 1 日之後應考才需要。改寫和換題的題目可以按「對照 113 年版」看舊題。分類是依舊題或題目內容推定的。</p>
+  $('#main').innerHTML=`<div class="eyebrow">116 年版題庫 · ${V116.q.length} 題有變動</div><h2>116 年版新增與改寫的題目</h2><p class="lead">這些題目和 113 年版不同，念過舊題庫的話先補這一頁最快。改寫和換題的題目可以按「對照 113 年版」看舊題。分類是依舊題或題目內容推定的。</p>
   <div class="filters">${btn('all','全部')}${btn('C','常識')}${btn('E','道德')}${btn('new','新題')}${btn('rewrite','改寫')}${btn('edit','小幅修字')}</div><div id="pane"></div>`;
   $('#main').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.v116f=b.dataset.f;st.page=0;renderV116()});
-  renderQList($('#pane'),qs.sort((a,b)=>a.part.localeCompare(b.part)||a.n-b.n),true);
+  renderQList($('#pane'),qs.sort((a,b)=>a.c[0].localeCompare(b.c[0])||a.n-b.n),true);
 }
 function renderStars(){
   const keys=Object.keys(star);
@@ -448,9 +463,10 @@ function renderStars(){
     (KW[c.id]||[]).forEach(k=>{if(star['k:'+c.id+':'+k.term])kws.push(kwHtml(c.id,k))});
     (n.numbers||[]).forEach(x=>{if(star['n:'+c.id+':'+x.k])nums.push(`<tr><td>${starBtn('n:'+c.id+':'+x.k)}</td><td>${esc(x.k)}<div class="qcat">${esc(c.name)}</div></td><td class="v">${esc(x.v)}</td><td>${refBtns(x.refs)}</td></tr>`)});
   });
-  const qs=keys.filter(k=>k.startsWith('q:')).map(k=>BYID[k.slice(2)]).filter(Boolean);
-  let h=`<div class="eyebrow">我的標記 · ${keys.length} 項</div><h2>要再複習的重點與題目</h2><p class="lead">在觀念整理、關鍵字、要背的數字、易錯點、關聯圖、比較表和題目旁按 ☆ 就會收進這裡；再按一次 ★ 取消。標記只存在這台裝置的瀏覽器。</p>`;
-  if(!keys.length){$('#main').innerHTML=h+'<p class="empty">還沒有標記。到任一分類的「觀念整理」或「題目」按 ☆ 開始標記。</p>';return}
+  const qs=keys.filter(k=>k.startsWith('q:')).map(k=>BYID[k.slice(2)]).filter(q=>q&&!q.arc);
+  const nOld=keys.filter(k=>k.startsWith('q:')&&BYID[k.slice(2)]&&BYID[k.slice(2)].arc).length;
+  let h=`<div class="eyebrow">我的標記 · ${starCount()} 項</div><h2>要再複習的重點與題目</h2><p class="lead">在觀念整理、關鍵字、要背的數字、易錯點、關聯圖、比較表和題目旁按 ☆ 就會收進這裡；再按一次 ★ 取消。標記只存在這台裝置的瀏覽器。${nOld?`另有 ${nOld} 題標記的是 113 年舊題，116 年不會考，已不列出。`:''}</p>`;
+  if(!starCount()){$('#main').innerHTML=h+'<p class="empty">還沒有標記。到任一分類的「觀念整理」或「題目」按 ☆ 開始標記。</p>';return}
   if(pts.length)h+=`<section class="block" style="margin-top:0"><h3>觀念重點（${pts.length}）</h3><div class="points">${pts.join('')}</div></section>`;
   if(mps.length)h+=`<section class="block"><h3>關聯圖（${mps.length}）</h3><div class="maps">${mps.join('')}</div></section>`;
   if(cps.length)h+=`<section class="block"><h3>比較表（${cps.length}）</h3><div class="maps">${cps.join('')}</div></section>`;
@@ -469,7 +485,7 @@ function renderSearch(term){
 }
 
 function renderWrong(){
-  const qs=Object.keys(wrong).map(id=>BYID[id]).filter(Boolean).sort((a,b)=>wrong[b.id]-wrong[a.id]);
+  const qs=Object.keys(wrong).map(id=>BYID[id]).filter(q=>q&&!q.arc).sort((a,b)=>wrong[b.id]-wrong[a.id]);
   $('#main').innerHTML=`<div class="eyebrow">錯題本 · ${qs.length} 題</div><h2>答錯過的題目</h2><p class="lead">依答錯次數排序。重新答對不會自動移除，確定會了再按下方按鈕清空。</p><div id="pane"></div>${qs.length?'<p><button class="btn ghost" id="clr">清空錯題本</button> <span id="clrmsg" class="meta"></span></p>':''}`;
   if(qs.length){renderQList($('#pane'),qs,true);
     let armed=false;$('#clr').onclick=()=>{if(!armed){armed=true;$('#clrmsg').textContent='再按一次確認清空';return}wrong={};store.set('fm-wrong',wrong);renderWrong()}}
@@ -485,6 +501,7 @@ function renderQuiz(){
       <label><input type="radio" name="scope" id="sc-exam" value="exam" checked> 正式比例：常識 50 題＋道德 50 題</label>
       <label><input type="radio" name="scope" id="sc-c" value="c"> 只考常識 50 題</label>
       <label><input type="radio" name="scope" id="sc-e" value="e"> 只考道德 50 題</label>
+      <label><input type="radio" name="scope" id="sc-n" value="n"> 只考 116 年新題與改寫題（50 題）</label>
       <label><input type="radio" name="scope" id="sc-w" value="w"> 從錯題本出題（最多 50 題）</label>
       <label><input type="radio" name="scope" id="sc-s" value="s"> 從標記的題目出題（最多 50 題）</label>
       <label><input type="checkbox" id="unseen"> 只出還沒作答過的題目</label>
@@ -495,7 +512,7 @@ function renderQuiz(){
       const un=$('#unseen').checked,pool=BANK.filter(q=>!un||!seen[q.id]);
       const C=pool.filter(q=>q.c[0]==='C'),E=pool.filter(q=>q.c[0]==='E');
       const ids=v==='w'?Object.keys(wrong):Object.keys(star).filter(k=>k.startsWith('q:')).map(k=>k.slice(2));
-      let qs=v==='exam'?shuffle(C).slice(0,50).concat(shuffle(E).slice(0,50)):v==='c'?shuffle(C).slice(0,50):v==='e'?shuffle(E).slice(0,50):shuffle(ids.map(id=>BYID[id]).filter(q=>q&&(!un||!seen[q.id]))).slice(0,50);
+      let qs=v==='exam'?shuffle(C).slice(0,50).concat(shuffle(E).slice(0,50)):v==='c'?shuffle(C).slice(0,50):v==='e'?shuffle(E).slice(0,50):v==='n'?shuffle(pool.filter(q=>['added','replaced','rewrite'].includes(q.kind))).slice(0,50):shuffle(ids.map(id=>BYID[id]).filter(q=>q&&!q.arc&&(!un||!seen[q.id]))).slice(0,50);
       if(!qs.length){$('#start').insertAdjacentHTML('afterend',` <span class="meta">${v==='w'?'錯題本目前是空的。':v==='s'?'還沒有標記的題目。':'沒有還沒作答過的題目了。'}</span>`);return}
       st.quiz={qs,ans:{},done:false,t0:Date.now()};renderQuiz();
     };return;
@@ -533,4 +550,3 @@ function renderQuiz(){
 }
 </script>
 <script src="i18n.js"></script>
-

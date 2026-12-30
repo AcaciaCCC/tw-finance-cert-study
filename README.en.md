@@ -16,7 +16,7 @@
 
 Study pages for three Taiwanese finance certifications. They only include questions that the exam organisers have **officially published**:
 
-- **Financial Market Knowledge & Professional Ethics**: the 2024 (ROC 113) question bank published by the Securities & Futures Institute (SFI), 1,120 questions
+- **Financial Market Knowledge & Professional Ethics**: the 2027 (ROC 116) question bank published by the Securities & Futures Institute (SFI), valid from 2027-01-01, 1,174 questions
 - **Basic Risk Management Test**: past papers published by the Taiwan Academy of Banking and Finance (TABF), rounds 12–18 and 21–23, 600 questions
 - **Basic Sustainability Test**: TABF past papers from 2026 (ROC 115) sittings #2 and #5, 160 questions
 
@@ -61,7 +61,7 @@ They are for anyone preparing for these certifications who wants to drill the ba
 
 | Page | Folder | Question source | Questions | Interface |
 | --- | --- | --- | --- | --- |
-| **Financial Market Knowledge & Professional Ethics** | [`finance-ethics/`](finance-ethics/) | SFI 2024 bank (valid until 2026-12-31) with the 2024-09-23 correction; plus a comparison with the 2027 bank | 1,120 | 繁中・English |
+| **Financial Market Knowledge & Professional Ethics** | [`finance-ethics/`](finance-ethics/) | SFI 2027 bank (valid from 2027-01-01) with the 2026-12-10 corrections; questions that differ from the 2024 bank are marked | 1,174 | 繁中・English |
 | **Basic Risk Management Test** | [`risk-management/`](risk-management/) | TABF papers and answers, rounds 12–18 and 21–23 | 600 | 繁中・English |
 | **Basic Sustainability Test** | [`sustainability/`](sustainability/) | TABF papers and answers, 2026 #2 and #5 | 160 | 繁中・English |
 
@@ -163,7 +163,8 @@ Suggested order:
 | Mistakes | Wrong answers are collected automatically, sorted by how often you missed them |
 | Hot topics (risk, sustainability) | Topics that appear several times in the included papers |
 | Seen N times (risk, sustainability) | Opens every version of the same topic side by side |
-| 2027 changes (finance) | Questions added or rewritten in the 2027 bank; only needed for exams from 2027 |
+| 2027 changes (finance) | The 182 questions added, rewritten or edited in the 2027 bank, with the 2024 version to compare; the mock exam can also use only new and rewritten questions |
+| New topic (2027) (finance) | Marks notes, numbers, pitfalls and charts that are only in the new bank |
 
 ---
 
@@ -231,6 +232,21 @@ These are pages the author uses to prepare for the exams, **not a fully maintain
 ---
 
 ## 11. Changelog
+
+### 2026-12-30
+
+**New**
+- Financial Market Knowledge & Professional Ethics now uses SFI's 2027 bank: 1,174 questions (558 knowledge, 616 ethics), with the 2026-12-10 corrections applied.
+- Every new or rewritten question is covered in the notes, tagged "New topic (2027)", with more comparison tables and concept maps.
+- Question lists can show only 2027 changes, and the mock exam can use only new and rewritten questions.
+
+**Changed**
+- Questions dropped from the 2024 bank no longer appear in practice or mock exams (the page was based on the 2024 bank before).
+- Your answers and stars carry over for questions that were kept.
+- Outdated notes are corrected, for example intraday stock trading is now continuous trading.
+
+**Docs**
+- Updated question counts, bank version and screenshots.
 
 ### 2026-12-05
 
